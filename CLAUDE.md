@@ -55,6 +55,13 @@ Format:   How should the answer look? (e.g., "Show me just the HTML snippet")
 **Example of a BAD prompt:** "Fix the button"
 **Example of a GOOD prompt:** "Context: I have a login form in index.html. Intent: The submit button isn't working — clicking it does nothing. Format: Show me the fixed button code and explain what was wrong."
 
+For complex tasks, use **XML tags** to make your request super clear:
+```
+<task>Add a login button to the page</task>
+<constraints>Must be blue, centered, and say "Log In"</constraints>
+<code>paste your existing code here</code>
+```
+
 ---
 
 ## Before Starting Any Big Task
@@ -63,6 +70,13 @@ Ask Claude to **plan first**:
 > "Before writing any code, explain your plan in steps so I can approve it."
 
 This prevents wasted work and misunderstandings.
+
+You can also use **Plan Mode** (press `Shift+Tab` twice in the Claude Code terminal). In Plan Mode, Claude can read and analyze files but **cannot change anything** until you approve the plan. Great safety net for big changes.
+
+After any large change, you can also ask:
+> "Now grill me on this — what could go wrong? What edge cases did we miss?"
+
+This catches problems before they become bugs.
 
 ---
 
